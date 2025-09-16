@@ -1,0 +1,333 @@
+#Crie uma classe Pessoa com atributos nome e idade. 
+#Instancie dois objetos e exiba os dados de cada pessoa.
+
+class Pessoa:
+    def __init__ (self,nome, idade):
+        self.nome = nome
+        self.idade = idade
+
+pessoa1 = Pessoa('Marcia', '33') 
+pessoa2 = Pessoa('Claudio', '40')   
+
+print(f'Pessoa 1:')
+print(f'Nome: {pessoa1.nome}')
+print(f'Idade: {pessoa1.idade}')
+
+print(f'Pessoa 2:')
+print(f'Nome: {pessoa2.nome}')
+print(f'Idade: {pessoa2.idade}')
+
+#Crie uma classe Carro com atributos marca e ano. 
+#Adicione um método detalhes() que mostre a marca e o ano do carro.
+
+class Carro:
+    def __init__(self, marca, ano):
+        self.marca = marca
+        self.ano = ano
+
+    def detalhes(self):
+        print(f"Marca: {self.marca}")
+        print(f"Ano: {self.ano}")    
+
+carro1 = Carro("Volkswagen", 2026)
+carro2 = Carro("Hyundai", 2025)
+
+print("Detalhes do Carro 1:")
+carro1.detalhes()
+
+print("Detalhes do Carro 2:")
+carro1.detalhes()
+
+#Crie uma classe Conta com atributos titular e saldo.
+#Crie métodos depositar(valor) e sacar(valor) que atualizem o saldo.
+#O saque só deve ser realizado se houver saldo suficiente.
+
+class Conta:
+    def __init__(self, titular, saldo):
+        self.titular = titular
+        self.saldo = saldo
+
+    def depositar(self, valor):   
+        self.saldo += valor
+        print(f'Depósito de R${valor:.2f} realizado com sucesso.')
+        print(f'Novo saldo: R${self.saldo: .2f}')
+
+    def sacar(self, valor):    
+
+        if self.saldo >= valor:
+            self.saldo -= valor
+            print(f'Saque de R${valor:.2f} realizado com sucesso.')
+            print(f'Novo saldo: r${self.saldo:.2f}')
+
+        else:
+            print('Saldo insuficiente. O saque não pode ser realizado.')
+            print(f'Saldo atual: R${self.saldo:.2f}')
+
+conta1 = Conta('Marcelo', 1000)
+print(f'Conta de {conta1.titular} criada contendo o saldo de R${conta1.saldo:.2f}')
+
+conta1.depositar(100)
+conta1.sacar(200)
+conta1.sacar(1150)
+
+#Crie uma classe Retangulo com atributos largura e altura.
+#Crie métodos que retornem a área e o perímetro do retângulo.
+
+class Retangulo:
+    def __init__(self, largura, altura):
+        self.largura = largura
+        self.altura = altura
+
+    def area(self):
+        return self.largura * self.altura
+    
+    def perimetro(self):
+        return 2 * (self.largura + self.altura)
+    
+retangulo1 = Retangulo(15, 10)
+print(f'Retângulo com largura de {retangulo1.largura} e altura de {retangulo1.altura}')
+
+area_retangular = retangulo1.area()
+perimetro_retangulo = retangulo1.perimetro()
+
+print(f'A área do retângulo é: {area_retangular}')
+print(f'O perimetro do retângulo é: {perimetro_retangulo}')
+
+
+#Crie uma classe Aluno com atributos nome e notas (lista).
+#Crie um método que calcule a média do aluno.
+#Instancie objetos e exiba as médias.
+
+class Aluno:
+    def __init__(self, nome, notas):
+        self.nome = nome
+        self.notas = notas
+
+    def media(self):
+        if len(self.notas) > 0:
+            soma_notas = sum(self.notas)
+            quantidade_notas = len(self.notas)
+            media = soma_notas / quantidade_notas
+            return media
+        else:
+            return 0
+aluno1 = Aluno('Renata', [9.0, 8.5, 8.0, 9.0])
+aluno2 = Aluno('Bruno', [7.0, 6.0, 9.5])
+
+print(f'A média de {aluno1.nome} é: {aluno1.media():.2f}')
+print(f'A média de {aluno2.nome} é: {aluno2.media():.2f}')
+
+
+#Crie uma classe Produto com atributos nome e preço.
+#Crie uma classe Estoque que armazena produtos.
+#Crie métodos para adicionar produtos e listar todos os produtos cadastrados.
+
+class Produto:
+    def __init__(self, nome, preco):
+        self.nome = nome
+        self.preco = preco
+
+class Estoque:
+    def __init__(self):
+        self.produtos = []
+
+    def adicionar_produto(self, produto):
+        self.produtos.append(produto)
+        print(f"Produto '{produto.nome}' adicionado ao estoque.")
+
+    def listar_produtos(self):
+        print('Produtos no Estoque')
+        if not self.produtos:
+            print('O estoque está vazio.')
+        else:
+            for produto in self.produtos:
+                print(f"Nome: {produto.nome} | Preço: R${produto.preco:.2f}")
+
+produto1 = Produto('Monitor Samsumg', 1000.00)
+produto2 = Produto('Placa de Vídeo', 2500.00)
+
+meu_estoque = Estoque()
+meu_estoque.adicionar_produto(produto1)
+meu_estoque.adicionar_produto(produto2)
+meu_estoque.listar_produtos()
+
+
+#Crie uma classe Livro com atributos título e autor.
+#Crie uma classe Biblioteca que permita:
+#Adicionar livros.
+#Listar todos os livros cadastrados.
+
+class Livro:
+    def __init__(self, titulo, autor):
+        self.titulo = titulo
+        self.autor = autor
+
+class Biblioteca:
+    def __init__(self):
+        self.livros = []
+
+    def adicionar_livro(self, livro):
+        self.livros.append(livro)
+        print(f"Livro '{livro.titulo}' de {livro.autor} adicionado à biblioteca.")
+
+    def listar_livros(self):
+        print('Livros na Biblioteca')
+        if not self.livros:
+            print('A biblioteca está vazia.')
+        else:
+            for livro in self.livros:
+                print(f'Título: {livro.titulo} | Autor: {livro.autor}')
+
+livro1 = Livro('A Guerra da Papoula', 'R. F. Kuang')
+livro2 = Livro('Drácula', 'Bram Stoker')
+
+minha_biblioteca = Biblioteca()
+minha_biblioteca.adicionar_livro(livro1)
+minha_biblioteca.adicionar_livro(livro2)
+minha_biblioteca.listar_livros()
+
+#Crie uma classe Contato com atributos nome e telefone.
+#Crie uma classe Agenda que permita:
+#Adicionar contatos.
+#Pesquisar um contato pelo nome.
+#Listar todos os contatos cadastrados.
+
+class Contato:
+    def __init__(self, nome, telefone):
+        self.nome = nome
+        self.telefone = telefone
+
+class Agenda:
+    def __init__(self):
+        self.contatos = []
+
+    def adicionar_contato(self, contato):
+        self.contatos.append(contato)
+        print(f"Contato '{contato.nome}' adicionado à agenda.")
+
+    def pesquisar_contato(self, nome):
+        for contato in self.contatos:
+            if contato.nome.lower() == nome.lower():
+                return contato
+        return None
+
+    def listar_contatos(self):
+        print('Contatos na Agenda')
+        if not self.contatos:
+            print('A agenda está vazia.')
+        else:
+            for contato in self.contatos:
+                print(f'Nome: {contato.nome} | Telefone: {contato.telefone}')
+
+contato1 = Contato('Marcela', '2199880715033')
+contato2 = Contato('Guilherme', '11984606224')
+contato3 = Contato('Paula', '329199873595')
+
+minha_agenda = Agenda()
+minha_agenda.adicionar_contato(contato1)
+minha_agenda.adicionar_contato(contato2)
+minha_agenda.adicionar_contato(contato3)
+minha_agenda.listar_contatos()
+
+
+#Crie uma classe Item com atributos nome e preço.
+#Crie uma classe Carrinho que permita:
+#Adicionar itens.
+#Calcular o valor total da compra.
+
+class Item:
+    def __init__(self, nome, preco):
+        self.nome = nome
+        self.preco = preco
+
+class Carrinho:
+    def __init__(self):
+        self.itens = []
+
+    def adicionar_item(self, item):
+        self.itens.append(item)
+        print(f"Item '{item.nome}' adicionado ao carrinho.")
+
+    def calcular_total(self):
+        total = 0
+        for item in self.itens:
+            total += item.preco
+        return total
+
+item1 = Item('Batata', 8.50)
+item2 = Item('Pera', 5.00)
+item3 = Item('Uva', 10.80)
+item4 = Item('Abacate', 6.00)
+
+meu_carrinho = Carrinho()
+meu_carrinho.adicionar_item(item1)
+meu_carrinho.adicionar_item(item2)
+meu_carrinho.adicionar_item(item3)
+meu_carrinho.adicionar_item(item4)
+
+print('Itens no Carrinho')
+for item in meu_carrinho.itens:
+    print(f'{item.nome}: R${item.preco:.2f}')
+
+valor_total = meu_carrinho.calcular_total()
+print(f'\nValor total da compra: R${valor_total:.2f}')
+
+
+#Crie uma classe Forca que sorteie uma palavra de uma lista e permita que o jogador tente adivinhar, 
+#letra por letra, até acabar as tentativas ou acertar a palavra.
+
+import random
+
+class Forca:
+    def __init__(self):
+        self.palavras = ['livro', 'biblioteca', 'estante', 'sessoes', 'bibliotecario']
+        self.palavra_secreta = random.choice(self.palavras)
+        self.tentativas = 8
+        self.letras_corretas = []
+        self.letras_erradas = []
+        
+    def mostrar_status(self):
+        print('\nStatus do Jogo')
+        print(f'Você tem mais {self.tentativas} tentativas')
+
+        palavra_atual = ""
+        for letra in self.palavra_secreta:
+            if letra in self.letras_corretas:
+                palavra_atual += letra + " "
+            else:
+                palavra_atual += "_ "
+        print(palavra_atual)
+        print(f"Letras erradas: {' '.join(self.letras_erradas)}")
+
+    def adivinhar_letra(self, letra):
+        letra = letra.lower().strip() 
+        if letra in self.letras_corretas or letra in self.letras_erradas:
+            print('Você já tentou esta letra. Tente outra.')
+            return
+
+        if letra in self.palavra_secreta:
+            self.letras_corretas.append(letra)
+            print('Boa! Você acertou uma letra.')
+        else:
+            self.letras_erradas.append(letra)
+            self.tentativas -= 1
+            print('Essa letra não se encontra na palavra.')
+
+    def verificar_vitoria(self):
+        return all(letra in self.letras_corretas for letra in self.palavra_secreta)
+    
+    def verificar_derrota(self):
+        return self.tentativas <= 0
+
+jogo = Forca()
+
+while not jogo.verificar_vitoria() and not jogo.verificar_derrota():
+    jogo.mostrar_status()
+    letra_do_jogador = input('Adivinhe uma letra: ')
+    jogo.adivinhar_letra(letra_do_jogador)
+
+jogo.mostrar_status()
+if jogo.verificar_vitoria():
+    print(f"Você venceu, parabéns!!! A palavra era '{jogo.palavra_secreta}'.")
+else:
+    print(f"Poxa :( Infelizmente você zerou suas tentativas. A palavra era '{jogo.palavra_secreta}'.")
