@@ -1,0 +1,45 @@
+import os
+import random
+from faker import Faker
+
+class Aluno:
+    def __init__(self):
+        self.nome = ""
+        self.nota1 = 0.0
+        self.nota2 = 0.0
+        self.media = 0.0
+        self.status = ""
+
+    def calcula_media(self):
+        self.media = (self.nota1 + self.nota2) / 2
+        self.status = "Aprovado" if self.media >= 70 else "Reprovado"
+
+faker = Faker('pt-BR')
+
+lista_alunos = []
+for _ in range(20):
+    aluno = Aluno()
+    aluno.nome = faker.name()
+    aluno.nota1 = random.randint(40, 100)
+    aluno.nota2 = random.randint(40, 100)
+    aluno.calcula_media()
+    lista_alunos.append(aluno)
+
+diretorio = "TurmaPython"
+if not os.path.exists(diretorio):
+    os.makedirs(diretorio) 
+
+def salvar_arquivo(nome_arquivo, alunos):
+    caminho = os.path.join(diretorio, nome_arquivo)
+    with open(caminho, "w", encoding="utf-8") as arquivo:
+        arquivo.write("Nome do Aluno;Nota 1;Nota 2;Média;Situação do Aluno\n")
+        for aluno in alunos:
+            arquivo.write(f"{aluno.nome};{aluno.nota1};{aluno.nota2};{aluno.media};{aluno.status}\n")
+
+aprovados = [a for a in lista_alunos if a.status == "Aprovado"]
+reprovados = [a for a in lista_alunos if a.status == "Reprovado"]
+
+salvar_arquivo("Alunos_Aprovados.csv", aprovados)
+salvar_arquivo("Alunos_Reprovados.csv", reprovados)
+
+print(f"Arquivos gerados dentro da pasta '{diretorio}' ")
